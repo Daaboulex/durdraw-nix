@@ -2,7 +2,7 @@
   "package": "durdraw",
   "upstream": {
     "type": "github-release",
-    "owner": "cmang",
+    "owner": "durdraw",
     "repo": "durdraw"
   },
   "packageFile": "package.nix",

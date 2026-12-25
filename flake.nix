@@ -50,6 +50,14 @@
                   echo "durdraw wrote outside its own config directory: $written"
                   exit 1
                 fi
+                ${self'.packages.default}/bin/durfetch --version
+                for file in man/man1/durdraw.1.gz man/man1/durfetch.1.gz man/man1/durview.1.gz \
+                  applications/durdraw.desktop pixmaps/durdraw.png; do
+                  if [ ! -s "${self'.packages.default}/share/$file" ]; then
+                    echo "the package has no share/$file"
+                    exit 1
+                  fi
+                done
                 touch "$out"
               '';
         };

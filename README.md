@@ -1,14 +1,14 @@
 # durdraw (Nix)
 
-A Nix flake that builds [durdraw](https://github.com/cmang/durdraw) from
+A Nix flake that builds [durdraw](https://github.com/durdraw/durdraw) from
 source. durdraw is a Unicode, ANSI and ASCII art editor for the terminal, by
 [Sam Foster (cmang)](https://github.com/cmang). The flake is for anyone who
 wants it as a Nix package or through an overlay.
 
 It is packaged for `x86_64-linux` and `aarch64-linux`. One automated check runs
-the built program: it exports one of upstream's example drawings to ANSI from
-the command line. The editor screen, `durview`, `durfetch` and the PNG and GIF
-export are not covered by any check here.
+the built programs: `durdraw` exports one of upstream's example drawings to ANSI
+from the command line, and `durfetch` reads the system. The editor screen,
+`durview` and the PNG and GIF export are not covered by any check here.
 
 ## What you get
 
@@ -16,7 +16,9 @@ export are not covered by any check here.
 - 256-color and 16-color modes.
 - Export to PNG and to animated GIF. The two tools they need, ansilove and
   Pillow, come with the package.
-- `durview`, a viewer, and `durfetch`, an animated fetch utility.
+- `durview`, a viewer, and `durfetch`, an animated fetch utility. fastfetch,
+  which `durfetch` reads the system with, comes with the package.
+- A man page for each of the three, and a menu entry for the editor.
 
 ## Install
 
@@ -102,6 +104,6 @@ output at every start. [docs/DESIGN.md](docs/DESIGN.md) has the detail.
 
 ## License
 
-This packaging flake is [MIT](./LICENSE) licensed. Upstream [durdraw](https://github.com/cmang/durdraw) is BSD-3-Clause.
+This packaging flake is [MIT](./LICENSE) licensed. Upstream [durdraw](https://github.com/durdraw/durdraw) is BSD-3-Clause.
 
-The upstream [durdraw](https://github.com/cmang/durdraw) project by [Sam Foster](https://github.com/cmang) is licensed under the **BSD 3-Clause License**. See the [upstream LICENSE file](https://github.com/cmang/durdraw/blob/master/LICENSE) for full terms.
+The upstream [durdraw](https://github.com/durdraw/durdraw) project by [Sam Foster](https://github.com/cmang) is licensed under the **BSD 3-Clause License**. See the [upstream LICENSE file](https://github.com/durdraw/durdraw/blob/master/LICENSE) for full terms.

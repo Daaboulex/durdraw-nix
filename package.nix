@@ -2,7 +2,9 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  installShellFiles,
   ansilove,
+  fastfetch,
 }:
 
 let
@@ -14,7 +16,7 @@ python3Packages.buildPythonApplication {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "cmang";
+    owner = "durdraw";
     repo = "durdraw";
     rev = version;
     hash = "sha256-aOLpRFxguxZpeV1MkPQzposknDion3Np+izIsYVBcSA=";
@@ -30,6 +32,8 @@ python3Packages.buildPythonApplication {
     wheel
   ];
 
+  nativeBuildInputs = [ installShellFiles ];
+
   dependencies = with python3Packages; [
     pillow
   ];
@@ -38,13 +42,22 @@ python3Packages.buildPythonApplication {
     "--prefix"
     "PATH"
     ":"
-    (lib.makeBinPath [ ansilove ])
+    (lib.makeBinPath [
+      ansilove
+      fastfetch
+    ])
   ];
+
+  postInstall = ''
+    installManPage durdraw.1 durfetch.1 durview.1
+    install -Dm644 durdraw.desktop -t $out/share/applications
+    install -Dm644 durdraw.png -t $out/share/pixmaps
+  '';
 
   meta = {
     description = "Unicode, ANSI and ASCII art editor for the terminal";
-    homepage = "https://github.com/cmang/durdraw";
-    changelog = "https://github.com/cmang/durdraw/releases/tag/${version}";
+    homepage = "https://github.com/durdraw/durdraw";
+    changelog = "https://github.com/durdraw/durdraw/releases/tag/${version}";
     license = lib.licenses.bsd3;
     mainProgram = "durdraw";
   };
