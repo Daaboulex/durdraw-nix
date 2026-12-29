@@ -5,6 +5,7 @@
   installShellFiles,
   ansilove,
   fastfetch,
+  versionCheckHook,
 }:
 
 let
@@ -53,6 +54,8 @@ python3Packages.buildPythonApplication {
     install -Dm644 durdraw.desktop -t $out/share/applications
     install -Dm644 durdraw.png -t $out/share/pixmaps
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
     description = "Unicode, ANSI and ASCII art editor for the terminal";
