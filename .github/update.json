@@ -5,6 +5,9 @@
     "owner": "durdraw",
     "repo": "durdraw"
   },
+  "alsoInNixpkgs": {
+    "durdraw": "Keeps the debug log off that the release writes, about 10 KB in the durdraw config directory at every start."
+  },
   "packageFile": "package.nix",
   "hashes": [
     "hash"
